@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>شركة المياه الوطنية – وحدة أعمال نجران | نظام تتبع المعاملات </title>
+
+<!-- Libs -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+<style>
+  /* ======= Base ======= */
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    /* ORIGINAL:
+    --b1:#0f2a6e; --b2:#1e40af; --b3:#3b82f6; --b4:#60a5fa;
+    --cb:#e5e7eb; --tx:#0f172a; --sub:#64748b;
+    --ok:#16a34a; --warn:#f59e0b; --danger:#dc2626; --info:#2563eb;
+    --bg:#f5f7fb;
+    */
+    /* THEME (Blue-focused, richer contrast) */
+    --b1:#0f2a6e;        /* deep navy */
+    --b2:#183a9b;        /* royal blue */
+    --b3:#2563eb;        /* brand blue */
+    --b4:#60a5fa;        /* sky blue */
+    --b5:#93c5fd;        /* pale sky for accents */
+    --cb:#e6ecf5;        /* card border */
+    --tx:#0f172a;        /* text */
+    --sub:#64748b;       /* sub text */
+    --ok:#16a34a; --warn:#f59e0b; --danger:#dc2626; --info:#2563eb;
+    --bg:#f5f7fb;
+    --glass: rgba(255,255,255,.78);
+    --shadow-lg: 0 25px 70px rgba(15, 42, 110, .18);
+    --shadow-md: 0 12px 32px rgba(15, 42, 110, .14);
+    --shadow-sm: 0 6px 16px rgba(15, 42, 110, .10);
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  /* تحسين طفيف للأيقونات */
+  i{line-height:1; vertical-align:-1px}
+  .btn i{font-size:13px; opacity:.96}
+
+  /* ORIGINAL:
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,var(--b1),var(--b3));min-height:100vh;padding:20px;color:var(--tx)}
+  */
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,.25), transparent 60%),
+      radial-gradient(1000px 800px at 110% 10%, rgba(37,99,235,.25), transparent 55%),
+      linear-gradient(135deg,var(--b1),var(--b2) 40%, var(--b3));
+    min-height:100vh;padding:20px;color:var(--tx)
+  }
+
+  /* ORIGINAL:
+  .container{max-width:1600px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+  */
+  .container{
+    max-width:1600px;margin:0 auto;background:var(--glass);backdrop-filter:blur(6px);
+    border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.45)
+  }
+
+  /* Buttons */
+  .btn{padding:10px 16px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px;display:inline-flex;gap:8px;align-items:center;transition:.2s}
+  /* ORIGINAL: .btn:hover{transform:translateY(-2px)} */
+  .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+  .btn:active{transform:translateY(0); filter:saturate(1.1)}
+  .btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+
+  /* ORIGINAL gradient buttons kept but deepened for blue harmony */
+  .btn-primary{background:linear-gradient(135deg,var(--b1),var(--b3));color:#fff}
+  .btn-success{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+  .btn-warning{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
+  .btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+  .btn-gray{background:linear-gradient(135deg,#6b7280,#9ca3af);color:#fff}
+  .btn-info{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff}
+  .btn-sm{padding:7px 12px;font-size:12px}
+
+  input,select,textarea{
+    width:100%;padding:12px 14px;border:2px solid var(--cb);border-radius:10px;background:#fff;font-family:inherit;font-size:13px;
+    transition:border-color .18s, box-shadow .18s, background .18s
+  }
+  /* ORIGINAL:
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b3);box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+  */
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--b3);box-shadow:0 0 0 4px rgba(37,99,235,.12)
+  }
+  /* تحسين placeholder */
+  ::placeholder{color:#94a3b8}
+
+  /* badges */
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:20px;font-weight:800;font-size:12px;white-space:nowrap;line-height:1}
+  /* Slightly refined palettes for clarity on white */
+  .badge-closed{background:#dcfce7;color:#166534;border:1px solid rgba(22,101,52,.1)}
+  .badge-late{background:#fee2e2;color:#991b1b;border:1px solid rgba(153,27,27,.1)}
+  .badge-fu{background:#fff7ed;color:#9a3412;border:1px solid rgba(154,52,18,.1)}
+  .badge-regular{background:#e0f2fe;color:#075985;border:1px solid rgba(7,89,133,.1)}
+  .badge-sla-green{background:#dcfce7;color:#166534;border:1px solid rgba(22,101,52,.1)}
+  .badge-sla-amber{background:#fef3c7;color:#92400e;border:1px solid rgba(146,64,14,.12)}
+  .badge-sla-red{background:#fee2e2;color:#991b1b;border:1px solid rgba(153,27,27,.12)}
+  .track{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  td .badge{margin-top:2px}
+
+  /* Header */
+  /* ORIGINAL:
+  .header{padding:32px 20px;color:#fff;background:linear-gradient(135deg,#102459,#1e40af 55%,#3b82f6)}
+  */
+  .header{
+    padding:32px 20px;color:#fff;
+    background:
+      radial-gradient(600px 300px at 85% -10%, rgba(96,165,250,.35), transparent 60%),
+      linear-gradient(135deg,#0f2165,#1e40af 55%,#2563eb)
+  }
+  .header-inner{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+  /* ORIGINAL:
+  .logo{width:104px;height:104px;border-radius:50%;background:#fff;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+  */
+  .logo{
+    width:104px;height:104px;border-radius:50%;background:#ffffff;padding:10px;
+    box-shadow:0 12px 36px rgba(15,42,110,.35), inset 0 0 0 8px rgba(255,255,255,.35);
+    cursor:pointer; transition:transform .2s
+  }
+  .logo:hover{ transform:scale(1.03) }
+  .header h1{font-size:28px;font-weight:900;letter-spacing:.2px}
+  .header h2{font-size:15px;font-weight:600;opacity:.95}
+
+  /* Toolbar */
+  /* ORIGINAL:
+  .toolbar{padding:14px;background:linear-gradient(to bottom,#dbeafe,#f8fafc);display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:2px solid var(--cb)}
+  */
+  .toolbar{
+    padding:14px;background:linear-gradient(to bottom, #dbeafe, #f8fafc);
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:2px solid var(--cb)
+  }
+  /* ORIGINAL upload kept, with subtle polish */
+  .upload{
+    flex:1;min-width:280px;border:3px dashed var(--b3);border-radius:16px;padding:14px;text-align:center;cursor:pointer;background:#fff;display:flex;gap:8px;align-items:center;justify-content:center;
+    transition: background .18s, border-color .18s, box-shadow .18s
+  }
+  .upload:hover{ box-shadow:var(--shadow-sm) }
+  .upload.drag{background:#eff6ff;border-color:var(--b1)}
+  .bulk{display:none;gap:10px;align-items:center;padding:10px 16px;background:linear-gradient(90deg,#fef3c7,#fde68a);border-bottom:3px solid #f59e0b}
+  .bulk.show{display:flex}
+
+  /* KPIs */
+  /* ORIGINAL:
+  .kpis{display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:14px;padding:18px;background:linear-gradient(to bottom,#f8fafc,#fff)}
+  .kpi{background:#fff;border:2px solid var(--cb);border-radius:16px;padding:16px 18px}
+  */
+  .kpis{
+    display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:14px;padding:18px;
+    background:linear-gradient(to bottom,#f8fafc,#fff)
+  }
+  .kpi{
+    background:linear-gradient(180deg, #ffffff, #f9fbff);
+    border:1px solid var(--cb);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm)
+  }
+  .kpi h3{font-size:12px;color:var(--sub);display:flex;gap:8px;align-items:center;margin-bottom:8px;font-weight:900}
+  /* ORIGINAL: gradient text retains */
+  .kpi .value{font-size:30px;font-weight:900;background:linear-gradient(135deg,var(--b1),var(--b3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* Charts */
+  /* ORIGINAL:
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;padding:20px;background:#fff}
+  .chart-box{background:#fff;border:2px solid var(--cb);border-radius:16px;padding:18px}
+  */
+  .charts{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;padding:20px;background:#fff
+  }
+  .chart-box{
+    background:linear-gradient(180deg,#ffffff,#f9fbff);
+    border:1px solid var(--cb);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)
+  }
+  .chart-box h3{font-size:15px;font-weight:900;display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  /* تحسين خطوط الرسم (Chart.js) بدون تغيير JS */
+  canvas{border-radius:10px; background:linear-gradient(180deg,#ffffff,#fcfdff)}
+
+  /* Filters & Table */
+  .section{padding:20px;background:#fff}
+  .filters{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:18px;
+    background:linear-gradient(to bottom,#f8fafc,#fff);border-top:2px solid var(--cb)
+  }
+
+  /* ORIGINAL:
+  .tablewrap{border:2px solid var(--cb);border-radius:12px;overflow:auto;max-height:560px}
+  */
+  .tablewrap{
+    border:1px solid var(--cb);border-radius:12px;overflow:auto;max-height:560px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7)
+  }
+
+  /* Pretty scrollbars (visual only) */
+  .tablewrap::-webkit-scrollbar{height:10px;width:10px}
+  .tablewrap::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#93c5fd,#60a5fa);border-radius:10px}
+  .tablewrap::-webkit-scrollbar-track{background:#eef2f8;border-radius:10px}
+
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  /* ORIGINAL: thead gradient kept but refined shadow divider */
+  thead{
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);position:sticky;top:0;z-index:10;
+    box-shadow:0 2px 0 #102459
+  }
+  th{color:#fff;font-size:12px;font-weight:900;padding:12px 14px;text-align:right;border-bottom:3px solid #102459;white-space:nowrap}
+  td{padding:12px 14px;border-bottom:1px solid #eff3f8;font-size:13px;vertical-align:middle;background:#fff}
+  tr:hover td{background:#f8fbff}
+  /* روابط الجدول */
+  td a{color:#1e40af;text-decoration:none}
+  td a:hover{text-decoration:underline}
+
+  .pagination{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .pagination button{
+    padding:8px 14px;border:2px solid var(--b3);background:#fff;color:#1e3a8a;border-radius:10px;font-weight:900;
+    transition: background .18s, color .18s, box-shadow .18s
+  }
+  .pagination button:hover{background:var(--b3);color:#fff; box-shadow:var(--shadow-sm)}
+  .pagination label{display:inline-flex;align-items:center;gap:6px}
+
+  /* ===== FIX: تنظيم مجموعات شريط الصفحات + فواصل مرئية ===== */
+  .pag-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sep{width:1px;height:22px;background:#e5e7eb;margin:0 2px}
+  .pagination #bulk{background:transparent;border:none;padding:0}          /* FIX */
+  .pagination #bulk.show{display:flex}                                     /* FIX */
+  .pagination #bulk .btn{padding:6px 10px}                                 /* FIX */
+
+  /* Modals */
+  /* ORIGINAL:
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;pointer-events:auto}
+  */
+  .modal{
+    display:none;position:fixed;inset:0;background:rgba(9,18,48,.55);
+    backdrop-filter:blur(8px) saturate(1.08);align-items:center;justify-content:center;padding:20px;pointer-events:auto
+  }
+  /* .modal.show{display:flex} */ /* ORIGINAL */
+  .modal.show{display:flex !important}  /* FIX: enforce visible */
+  .modal .content{
+    background:#ffffff;border-radius:20px;box-shadow:0 25px 80px rgba(15,42,110,.35);
+    width:95vw;max-width:1400px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;
+    animation:modalIn .18s ease-out
+  }
+  @keyframes modalIn{from{transform:translateY(8px);opacity:.96} to{transform:translateY(0);opacity:1}}
+  .modal .head{
+    display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:2px solid var(--cb);
+    background:linear-gradient(to right,#f8fafc,#fff)
+  }
+  .modal .head .btn i{font-size:12px}
+  .modal .body{padding:18px 18px 8px;overflow:auto;flex:1}
+  #reportModal{z-index:5000}
+  #detailsModal{z-index:6000}
+  #addModal{z-index:7000}
+
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:10px}
+  .detail{background:linear-gradient(to bottom,#f8fafc,#fff);border:1px solid var(--cb);border-radius:12px;padding:12px;box-shadow:var(--shadow-sm)}
+  .detail strong{display:flex;gap:8px;align-items:center;font-size:12px}
+  .history{margin-top:10px;padding:12px;background:#f8fafc;border-radius:12px;border:1px dashed var(--cb)}
+  .history-item{background:#fff;border-radius:10px;margin:8px 0;padding:10px;border-left:4px solid var(--b3);box-shadow:var(--shadow-sm)}
+  .action{display:flex;gap:6px;flex-wrap:wrap}
+
+  .form-grid{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px 16px;align-items:start}
+  .fg label{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:900;color:#334155;margin-bottom:6px}
+  .fg textarea{min-height:86px}
+  @media (max-width:1200px){ .form-grid{grid-template-columns:repeat(3,minmax(220px,1fr))} }
+  @media (max-width:900px){ .form-grid{grid-template-columns:repeat(2,minmax(200px,1fr))} }
+  @media (max-width:640px){ .form-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-inner">
+        <img id="logoImg" class="logo" src="https://i.postimg.cc/MGnr0Mwp/image.png" alt="شعار" title="انقر لتغيير الشعار"/>
+        <div>
+          <h1>شركة المياه الوطنية | وحدة أعمال نجران | نظام تتبع المعاملات  </h1>
+          <h2></h2>
+        </div>
+      </div>
+      <input id="logoInput" type="file" accept="image/*" hidden>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div id="upload" class="upload"><i class="fas fa-cloud-upload-alt"></i><b>اسحب ملف Excel هنا أو انقر</b></div>
+      <input id="fileInput" type="file" accept=".xlsx,.xls" hidden>
+
+      <!-- ORIGINAL: <button id="btnAdd" class="btn btn-success"><i class="fas fa-plus-circle"></i> إضافة معاملة</button> -->
+      <button id="btnAdd" class="btn btn-success" onclick="openAdd()"><!-- FIX: inline fallback -->
+        <i class="fas fa-plus-circle"></i> إضافة معاملة
+      </button>
+
+      <button class="btn btn-info" onclick="openHistoryAll()"><i class="fas fa-history"></i> سجل الحركات</button>
+
+      <!-- FIX: Export of filtered main table with canonical headers -->
+      <button class="btn btn-success" onclick="exportFilteredXLSX()"><i class="fas fa-file-excel"></i> تصدير XLSX</button>
+      <button class="btn btn-warning" onclick="exportFilteredCSV()"><i class="fas fa-file-csv"></i> تصدير CSV</button>
+
+      <!-- FIX: NEW buttons to export full MOVEMENT HISTORY -->
+      <button class="btn btn-success" onclick="exportHistoryXLSX()"><!-- FIX -->
+        <i class="fas fa-file-excel"></i> تصدير سجل الحركات
+      </button>
+      <button class="btn btn-warning" onclick="exportHistoryCSV()"><!-- FIX -->
+        <i class="fas fa-file-csv"></i> سجل الحركات CSV
+      </button>
+      <!-- /FIX -->
+
+      <!-- ORIGINAL: <button id="btnReport" class="btn btn-primary"><i class="fas fa-chart-bar"></i> التقارير</button> -->
+      <button id="btnReport" class="btn btn-primary" onclick="openReport()"><!-- FIX: inline fallback -->
+        <i class="fas fa-chart-bar"></i> التقارير
+      </button>
+
+      <button class="btn btn-danger" onclick="resetFilters()"><i class="fas fa-sync-alt"></i> إعادة تعيين</button>
+    </div>
+
+    <!-- Bulk -->
+    <!-- MOVED (FIX): -->
+    <!--
+    <div id="bulk" class="bulk">
+      <span id="selCount" style="font-weight:900;color:var(--tx)"><i class="fas fa-check-square"></i> 0 محدد</span>
+      <button class="btn btn-danger btn-sm" onclick="deleteSelected()"><i class="fas fa-trash"></i> حذف المحدد</button>
+      <button class="btn btn-gray btn-sm" onclick="clearSelection()"><i class="fas fa-times"></i> إلغاء</button>
+    </div>
+    -->
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div class="kpi"><h3><i class="fas fa-folder-open"></i> الإجمالي - معاملة</h3><div id="k_total" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-exchange-alt"></i> إجمالي الحركات</h3><div id="k_moves" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-check-circle"></i> مغلقة</h3><div id="k_closed" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-exclamation-triangle"></i> متأخرة</h3><div id="k_late" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-clock"></i> تحتاج تعقيب</h3><div id="k_fu" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-check"></i> منتظمة</h3><div id="k_reg" class="value">0</div></div>
+      <div class="kpi"><h3><i class="fas fa-bell"></i> التعقيبات</h3><div id="k_fuc" class="value">0</div></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box"><h3><i class="fas fa-chart-pie"></i> توزيع الحالات</h3><canvas id="ch_status"></canvas></div>
+      <div class="chart-box"><h3><i class="fas fa-chart-bar"></i> الحالات حسب الأولوية</h3><canvas id="ch_prio"></canvas></div>
+      <div class="chart-box"><h3><i class="fas fa-chart-line"></i> المعاملات الشهرية</h3><canvas id="ch_month"></canvas></div>
+    </div>
+
+    <!-- ===== FIX: ملخصات حسب الفروع والإدارات ===== -->
+    <div class="section" id="groupsSection">
+      <h3 style="font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <i class="fas fa-layer-group"></i> ملخص حسب الفروع والإدارات
+      </h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px">
+        <!-- ملخص الفروع -->
+        <div style="background:#fff;border:2px solid var(--cb);border-radius:12px;overflow:hidden">
+          <div style="padding:10px 12px;border-bottom:2px solid var(--cb);font-weight:900;">
+            <i class="fas fa-building"></i> الفروع 
+          </div>
+          <div class="tablewrap" style="max-height:420px">
+            <table>
+              <thead>
+                <tr>
+                  <th>الفرع</th>
+                  <th>الإجمالي</th>
+                  <th>مغلقة</th>
+                  <th>متأخرة</th>
+                  <th>تحتاج تعقيب</th>
+                  <th>منتظمة</th>
+                </tr>
+              </thead>
+              <tbody id="tb_branch_summary">
+                <tr><td colspan="6" style="text-align:center;color:#64748b">لا توجد بيانات</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ملخص الإدارات -->
+        <div style="background:#fff;border:2px solid var(--cb);border-radius:12px;overflow:hidden">
+          <div style="padding:10px 12px;border-bottom:2px solid var(--cb);font-weight:900;">
+            <i class="fas fa-sitemap"></i> الإدارات 
+          </div>
+          <div class="tablewrap" style="max-height:420px">
+            <table>
+              <thead>
+                <tr>
+                  <th>الإدارة</th>
+                  <th>الإجمالي</th>
+                  <th>مغلقة</th>
+                  <th>متأخرة</th>
+                  <th>تحتاج تعقيب</th>
+                  <th>منتظمة</th>
+                </tr>
+              </thead>
+              <tbody id="tb_dept_summary">
+                <tr><td colspan="6" style="text-align:center;color:#64748b">لا توجد بيانات</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ===== /FIX ===== -->
+
+    <!-- Filters -->
+    <div class="filters">
+      <div><label class="fg"><i class="fas fa-search"></i>&nbsp;بحث عام</label><input id="f_q" placeholder="رقم/موضوع"/></div>
+      <div><label class="fg"><i class="fas fa-building"></i>&nbsp;الفرع/الإدارة</label><select id="f_dept"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-arrow-up"></i>&nbsp;مُحال من</label><select id="f_from"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-arrow-down"></i>&nbsp;مُحال إلى</label><select id="f_to"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-info-circle"></i>&nbsp;الحالة</label>
+        <select id="f_status"><option value="">الكل</option><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>عدم الاختصاص (مغلق)</option></select>
+      </div>
+      <div><label class="fg"><i class="fas fa-flag"></i>&nbsp;الأولوية</label>
+        <!-- ORIGINAL -->
+        <select id="f_prio"><option value="">الكل</option><option>عادي</option><option>عاجل</option><option>عاجل جداً</option><option>محدد بوقت</option></select> <!-- FIX -->
+      </div>
+      <div><label class="fg"><i class="fas fa-tasks"></i>&nbsp;التتبع</label>
+        <select id="f_track"><option value="">الكل</option><option value="late">متأخرة</option><option value="fu">تحتاج تعقيب</option><option value="reg">منتظمة</option></select>
+      </div>
+      <div><label class="fg"><i class="fas fa-calendar-alt"></i>&nbsp;سنة الإنشاء</label><select id="f_cy"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-calendar"></i>&nbsp;شهر الإنشاء</label><select id="f_cm"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-calendar-alt"></i>&nbsp;سنة آخر إحالة</label><select id="f_my"><option value="">الكل</option></select></div>
+      <div><label class="fg"><i class="fas fa-calendar"></i>&nbsp;شهر آخر إحالة</label><select id="f_mm"><option value="">الكل</option></select></div>
+    </div>
+
+    <!-- Table -->
+    <div class="section">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <h3 style="font-size:18px;font-weight:900"><i class="fas fa-table"></i> جدول المعاملات</h3>
+        <div class="pagination">
+
+          <!-- ===== FIX: تنظيم شريط الصفحات ===== -->
+          <div class="pag-group">
+            <span id="pageInfo" style="color:#64748b;font-weight:900"><i class="fas fa-file-alt"></i> 0 معاملة | صفحة 1 من 1</span>
+          </div>
+
+          <span class="sep"></span>
+
+          <div class="pag-group">
+            <button onclick="prevPage()"><i class="fas fa-chevron-right"></i> السابق</button>
+            <button onclick="nextPage()">التالي <i class="fas fa-chevron-left"></i></button>
+          </div>
+
+          <span class="sep"></span>
+
+          <div class="pag-group">
+            <label for="pageSize" style="color:#64748b;font-weight:900">حجم الصفحة</label>
+            <select id="pageSize" onchange="curPage=1;renderTable()"><option>25</option><option selected>50</option><option>100</option><option>200</option></select>
+          </div>
+
+          <span class="sep"></span>
+
+          <div class="pag-group">
+            <!-- FIX: Select-All across ALL filtered results -->
+            <button class="btn btn-gray btn-sm" onclick="selectAllFiltered()"><i class="fas fa-check-double"></i> تحديد الكل</button>
+            <button class="btn btn-gray btn-sm" onclick="clearSelection()"><i class="fas fa-ban"></i> إلغاء التحديد</button>
+          </div>
+
+          <span class="sep"></span>
+
+          <!-- FIX (MOVED + COMPACT): شريط العمليات -->
+          <div id="bulk" class="bulk">
+            <span id="selCount" style="font-weight:900;color:var(--tx)"><i class="fas fa-check-square"></i> 0 محدد</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteSelected()"><i class="fas fa-trash"></i> حذف المحدد</button>
+            <button class="btn btn-gray btn-sm" onclick="clearSelection()"><i class="fas fa-times"></i> إلغاء</button>
+          </div>
+          <!-- ===== /FIX ===== -->
+
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"><tr><td colspan="16" style="text-align:center;padding:28px;color:#64748b"><i class="fas fa-info-circle"></i> قم برفع ملف Excel</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div id="addModal" class="modal"><div class="content">
+    <div class="head">
+      <h3 id="addTitle" style="font-size:18px;font-weight:900"><i class="fas fa-plus-circle"></i> إضافة/تعديل</h3>
+      <button class="btn btn-gray btn-sm" onclick="closeAdd()"><i class="fas fa-times"></i> إغلاق</button>
+    </div>
+    <div class="body">
+      <div id="addForm" class="form-grid"></div>
+      <button class="btn btn-success" style="width:100%;margin-top:12px;padding:14px;font-size:15px" onclick="saveTx()"><i class="fas fa-save"></i> حفظ المعاملة</button>
+    </div>
+  </div></div>
+
+  <!-- Details Modal -->
+  <div id="detailsModal" class="modal"><div class="content">
+    <div class="head"><h3 id="detTitle"><i class="fas fa-circle-info"></i> تفاصيل</h3>
+      <div class="action">
+        <button class="btn btn-primary btn-sm" onclick="editFromDetails()"><i class="fas fa-edit"></i> تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteFromDetails()"><i class="fas fa-trash"></i> حذف</button>
+        <button class="btn btn-gray btn-sm" onclick="closeDetails()"><i class="fas fa-times"></i> إغلاق</button>
+      </div>
+    </div>
+    <div class="body">
+      <div id="detGrid" class="detail-grid"></div>
+      <div id="histWrap" class="history" style="display:none">
+        <h4 style="font-size:14px;font-weight:900;margin-bottom:8px"><i class="fas fa-history"></i> سجل حركات المعاملة</h4>
+        <div id="histBody"></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="modal"><div class="content">
+    <div class="head"><h3><i class="fas fa-history"></i> سجل جميع الحركات</h3>
+      <button class="btn btn-gray btn-sm" onclick="closeHistoryAll()"><i class="fas fa-times"></i> إغلاق</button></div>
+    <div class="body">
+      <div class="tablewrap" style="max-height:520px">
+        <table>
+          <thead><tr><th>رقم المعاملة</th><th>الموضوع</th><th>مُحال من</th><th>مُحال إلى</th><th>مستلم الإحالة</th><th>تاريخ الحركة</th><th>نوع</th></tr></thead>
+        <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- Report Modal -->
+  <div id="reportModal" class="modal"><div class="content">
+    <div class="head"><h3><i class="fas fa-chart-bar"></i> نافذة التقارير</h3>
+      <div class="action">
+        <button class="btn btn-success btn-sm" onclick="exportReportXLSX()"><i class="fas fa-file-excel"></i> تصدير XLSX</button>
+        <button class="btn btn-warning btn-sm" onclick="exportReportCSV()"><i class="fas fa-file-csv"></i> تصدير CSV</button>
+        <button class="btn btn-gray btn-sm" onclick="closeReport()"><i class="fas fa-times"></i> إغلاق</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div id="tabDaily" class="btn btn-primary btn-sm" onclick="selReport('daily')"><i class="fas fa-calendar-day"></i>&nbsp;يومي</div>
+        <div id="tabWeekly" class="btn btn-gray btn-sm" onclick="selReport('weekly')"><i class="fas fa-calendar-week"></i>&nbsp;أسبوعي</div>
+        <div id="tabMonthly" class="btn btn-gray btn-sm" onclick="selReport('monthly')"><i class="fas fa-calendar-alt"></i>&nbsp;شهري</div>
+      </div>
+      <div id="reportDates"></div>
+      <div style="margin:10px 0">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:900;margin-bottom:6px"><i class="fas fa-calculator"></i> طريقة الحساب</label>
+        <select id="calcMode" onchange="buildReport()">
+          <option value="created">حسب تاريخ إنشاء المعاملة</option>
+          <option value="last">حسب تاريخ آخر إحالة</option>
+          <option value="any">أي حركة في الفترة (مرجع واحد فقط)</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px">
+        <div class="kpi"><h3>الحركات</h3><div id="r_moves" class="value">0</div></div>
+        <div class="kpi"><h3>المراجع الفريدة</h3><div id="r_refs" class="value">0</div></div>
+        <div class="kpi"><h3>مغلقة</h3><div id="r_closed" class="value">0</div></div>
+        <div class="kpi"><h3>متأخرة</h3><div id="r_late" class="value">0</div></div>
+        <div class="kpi"><h3>منتظمة</h3><div id="r_reg" class="value">0</div></div>
+        <div class="kpi"><h3>تحتاج تعقيب</h3><div id="r_fu" class="value">0</div></div>
+      </div>
+
+      <div style="background:#fff;border:2px solid var(--cb);border-radius:14px;padding:12px">
+        <h4 id="reportTitle" style="font-size:14px;font-weight:900;display:flex;gap:8px;align-items:center"><i class="fas fa-list"></i> تفاصيل الفترة</h4>
+        <div class="tablewrap" style="max-height:440px"><table>
+          <thead id="repHead"></thead><tbody id="repBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ===== FIX: datalist المشتركة للفروع + الإدارات ===== -->
+  <datalist id="dl_branchesDepts"></datalist>
+  <!-- ===== /FIX ===== -->
+
+<script>
+/* =================== Constants & Globals =================== */
+const BRANCHES = [
+  'فرع نجران','فرع ثار','فرع شرورة','فرع حبونا','فرع يدمة','فرع خباش','فرع بدر الجنوب'
+];
+const DEPTS = [
+  'إدارة التشغيل والصيانة الخدمات البيئية','إدارة التشغيل والصيانة المياه','توصيلات منزلية','إدارة خدمات العملاء','خدمة عملاء',
+  'إدارة الأمن والسلامة','قسم الخدمات العامة','قسم المختبر','مكتب المدير العام','عقد الإدارة'
+];
+
+/* ORIGINAL: const PRIORITY_DAYS={'عادي':15,'عاجل':10,'عاجل جداً':5,'ديوان ملكي':2}; */
+const PRIORITY_DAYS={'عادي':15,'عاجل':10,'عاجل جداً':5,'محدد بوقت':2}; /* FIX: تغيير التسمية */
+
+let allRows=[];            // every movement
+let byRef={};             // ref -> movements (sorted newest→oldest)
+let uniqueRows=[];        // latest movement per ref
+let filtered=[];          // for view
+let selected=new Set();   // selected indexes (of filtered)
+let charts={};            // Chart.js instances
+let curPage=1;
+
+let curEditObj=null;      // object being edited
+let curViewObj=null;      // object being viewed
+
+/* ===== FIX: sequence for strict tie-breaking when dates equal ===== */
+function _loadSeq(){ try{return parseInt(localStorage.getItem('__seq')||'0',10)||0}catch{return 0} }          /* FIX */
+function _saveSeq(n){ try{localStorage.setItem('__seq',String(n))}catch{} }                                   /* FIX */
+function nextSeq(){ const n=_loadSeq()+1; _saveSeq(n); return n }                                             /* FIX */
+
+/* Helpers */
+function nz(v){return (v??'').toString().trim()}
+
+/* ===== FIX: توحيد النص العربي ===== */
+function arNorm(s){
+  if(s==null) return '';
+  return String(s)
+    .replace(/\u0640/g,'')              // tatweel
+    .replace(/[\u064B-\u0652]/g,'')     // diacritics
+    .replace(/[آأإٱ]/g,'ا')             // alef variants
+    .replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/\s+/g,'')
+    .toLowerCase();
+}
+function get(r,k){
+  if (r[k]!==undefined) return String(r[k]??'');
+  const tk=arNorm(k);
+  for(const kk of Object.keys(r)){
+    if(arNorm(kk)===tk) return String(r[kk]??'');
+  }
+  return '';
+}
+
+/* ===== FIX: مفاتيح بديلة للعناوين (Aliases) ===== */
+const KEYS = {
+  created: ['تاريخ المعاملة','تاريخ الإنشاء'],
+  lastMove: ['تاريخ اخر حركة','تاريخ أخر إحالة','آخر إحالة'],          /* FIX: أضفنا "آخر إحالة" */
+  lastFollow: ['تاريخ آخر تعقيب','تاريخ اخر تعقيب','آخر تعقيب'],        /* FIX: أضفنا "آخر تعقيب" */
+  status: ['حالة المعاملة','الحالة']
+};
+function firstVal(r, arr){ for(const k of arr){ const v=get(r,k); if(nz(v)) return v; } return ''; }
+function dateFrom(r, arr){ const v=firstVal(r, arr); return parseDate(v); }
+
+/* ===== FIX: مُوحد لاستخراج الموضوع من صيغ متعددة ===== */
+function subjectOf(r){
+  /* ORIGINAL:
+     return get(r,'اسم المعاملة')||get(r,'الموضوع')||'';
+  */
+  return (
+    get(r,'اسم المعاملة') ||
+    get(r,'الموضوع') ||
+    get(r,'اسم/موضوع المعاملة') ||   /* FIX: يدعم الرأس الموجود في Excel */
+    get(r,'اسم/موضوع') ||
+    get(r,'اسم الموضوع') ||
+    get(r,'موضوع') ||
+    ''
+  );
+}
+/* =================== Dates =================== */
+function toExcelDateSerial(n){ const base=new Date(1899,11,30).getTime(); return new Date(base+n*86400000); }
+function parseDate(v){
+  if(!v) return null;
+  if(v instanceof Date && !isNaN(v)) return v;
+  if(typeof v==='number' && v>30000 && v<60000) return toExcelDateSerial(v);
+  if(typeof v==='string'){
+    const s=v.trim();
+    const m1=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/); // dd/mm/yyyy or dd-mm-yyyy
+    if(m1){ const d=+m1[1], m=+m1[2]-1, y=m1[3].length===2?2000+(+m1[3]):+m1[3]; return new Date(y,m,d,0,0,0,0); }
+    const m2=s.match(/^(\d{4})-(\d{2})-(\d{2})$/); if(m2) return new Date(+m2[1],+m2[2]-1,+m2[3],0,0,0,0);
+    const d=new Date(s); return isNaN(d)?null:d;
+  }
+  return null;
+}
+function fmt(d){ if(!d) return ''; const x=(d instanceof Date)?d:parseDate(d); if(!x) return ''; const dd=String(x.getDate()).padStart(2,'0'); const mm=String(x.getMonth()+1).padStart(2,'0'); return `${dd}/${mm}/${x.getFullYear()}` }
+function workdays(a,b){ const A=parseDate(a), B=parseDate(b); if(!A||!B) return 0;
+  let s=new Date(Math.min(A,B)), e=new Date(Math.max(A,B)), c=0;
+  while(s<=e){ const dow=s.getDay(); if(dow!==5 && dow!==6) c++; s.setDate(s.getDate()+1); }
+  return Math.max(0,c-1);
+}
+function humanDays(n){ return n<30?`${n} يوم`:`${Math.floor(n/30)} شهر${(n%30?` ${n%30} يوم`:``)}` }
+function priority(r){ const p=get(r,'الأولوية')||get(r,'نوع المعاملة'); return PRIORITY_DAYS[p]!==undefined?p:'عادي'; }
+
+/* Smart flags */
+function flags(r){
+  const status=nz(firstVal(r,KEYS.status));
+  const isClosed = status.includes('مغلق') || status.includes('عدم الاختصاص') || status.includes('مكتمل');
+
+  const dCreate = dateFrom(r, KEYS.created);
+  const dMove   = dateFrom(r, KEYS.lastMove);        /* FIX: يلتقط "آخر إحالة" */
+  const lim=PRIORITY_DAYS[priority(r)]??15;
+
+  const wdSinceMove=workdays(dMove||dCreate,new Date());
+  const late=!isClosed && wdSinceMove>lim;
+
+  const followUp = !isClosed && workdays(dMove||dCreate,new Date())>=5;
+
+  return {isClosed, late, followUp};
+}
+
+const badge=(t,c,ic)=>`<span class="badge ${c}"><i class="fas fa-${ic}"></i> ${t}</span>`;
+function trackBadges(r){
+  const f=flags(r), arr=[];
+  if(f.isClosed) arr.push(badge('مغلقة','badge-closed','check-circle'));
+  if(f.late)      arr.push(badge('متأخرة','badge-late','triangle-exclamation'));
+  if(f.followUp && !f.isClosed) arr.push(badge('تحتاج تعقيب','badge-fu','circle-exclamation'));
+  if(!f.isClosed && !f.late && !f.followUp) arr.push(badge('منتظمة','badge-regular','check'));
+  return `<div class="track">${arr.join('')}</div>`;
+}
+function slaBadge(r){
+  const lim=PRIORITY_DAYS[priority(r)]??15;
+  const last = dateFrom(r, KEYS.lastMove);           /* FIX */
+  const used=workdays(last,new Date()), rem=lim-used;
+  const cls=rem<=0?'badge-sla-red': rem<=6?'badge-sla-amber':'badge-sla-green';
+  const icon=rem<=0?'hourglass-end': rem<=6?'hourglass-half':'hourglass';
+  const txt=rem<=0?`متجاوز (${Math.abs(rem)}-)`:`متبقي ${rem}`;
+  return badge(txt,cls,icon);
+}
+function dateInputValue(d){
+  const x=(d instanceof Date)?d:parseDate(d); if(!x) return '';
+  return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+}
+
+/* =================== Storage & Processing =================== */
+function save(){ localStorage.setItem('transactions',JSON.stringify(allRows)); process() }
+function load(){ const s=localStorage.getItem('transactions'); if(!s) return; try{ allRows=JSON.parse(s)||[] }catch{ allRows=[] } process() }
+
+/* ===== FIX: tie-break helper (use hidden metadata or fallback) ===== */
+function _tsOf(r, fallback=0){                                                                 /* FIX */
+  const a = r?.__ts!=null ? Number(r.__ts) : NaN;
+  if(!isNaN(a)) return a;
+  const b = r?.__seq!=null ? Number(r.__seq) : NaN;
+  if(!isNaN(b)) return b;
+  return fallback;
+}                                                                                               /* /FIX */
+
+/* Build byRef + uniqueRows (latest per ref) */
+function process(){
+  byRef={};
+  allRows.forEach((r,idx)=>{
+    const ref=nz(get(r,'رقم المعاملة')); if(!ref) return;
+    if(!byRef[ref]) byRef[ref]=[];
+    byRef[ref].push(r);
+    /* no change to row content */
+  });
+  Object.keys(byRef).forEach(k=>{
+    byRef[k].sort((a,b)=>{
+      const da = dateFrom(a, KEYS.lastMove) || dateFrom(a, KEYS.created);   /* FIX */
+      const db = dateFrom(b, KEYS.lastMove) || dateFrom(b, KEYS.created);   /* FIX */
+      if(da && db){
+        const diff = db - da;
+        if(diff!==0) return diff;                                           /* keep date desc */
+      } else if(da || db){
+        return db ? 1 : -1;                                                 /* items with date come first */
+      }
+      /* ===== FIX: if dates equal/missing, newest insertion first ===== */
+      const tA = _tsOf(a, 0);
+      const tB = _tsOf(b, 0);
+      return tB - tA;                                                       /* newest → oldest */
+      /* ===== /FIX ===== */
+    });
+  });
+  uniqueRows=Object.values(byRef).map(list=>list[0]);
+  buildFilters(); applyFilters();
+}
+
+/* =================== File & Logo =================== */
+const logoInput=document.getElementById('logoInput');
+document.getElementById('logoImg').onclick=()=>logoInput.click();
+logoInput.onchange=e=>{
+  const f=e.target.files?.[0]; if(!f) return;
+  const rd=new FileReader(); rd.onload=ev=>{ localStorage.setItem('logo',ev.target.result); document.getElementById('logoImg').src=ev.target.result; }; rd.readAsDataURL(f);
+};
+const savedLogo=localStorage.getItem('logo'); if(savedLogo) document.getElementById('logoImg').src=savedLogo;
+
+const up=document.getElementById('upload'), fin=document.getElementById('fileInput');
+up.onclick=()=>fin.click();
+up.ondragover=e=>{e.preventDefault();up.classList.add('drag')};
+up.ondragleave=()=>up.classList.remove('drag');
+up.ondrop=e=>{e.preventDefault();up.classList.remove('drag'); if(e.dataTransfer.files[0]) readExcel(e.dataTransfer.files[0])};
+fin.onchange=e=>{ if(e.target.files[0]) readExcel(e.target.files[0]) };
+
+function readExcel(file){
+  up.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري التحميل...';
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array',cellDates:true,raw:false,dateNF:'dd/mm/yyyy'});
+      let rows=[];
+      wb.SheetNames.forEach(n=>rows=rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false,dateNF:'dd/mm/yyyy'})));
+      /* ===== FIX: assign hidden stamps if missing so same-day ordering is stable ===== */
+      const base = Date.now();
+      rows.forEach((r,i)=>{
+        if(r.__ts==null) r.__ts = base + i;          /* hidden timestamp */          /* FIX */
+        if(r.__seq==null) r.__seq = nextSeq();       /* hidden monotonic seq */      /* FIX */
+      });                                                                              /* /FIX */
+      allRows=allRows.concat(rows); save();
+      up.innerHTML='<i class="fas fa-cloud-upload-alt"></i><b>تم التحميل</b>';
+      setTimeout(()=>up.innerHTML='<i class="fas fa-cloud-upload-alt"></i><b>اسحب ملف Excel هنا أو انقر</b>',1500);
+    }catch(err){ alert('خطأ في قراءة الملف: '+err.message); up.innerHTML='<i class="fas fa-cloud-upload-alt"></i><b>اسحب ملف Excel هنا أو انقر</b>'; }
+  };
+  rd.readAsArrayBuffer(file);
+}
+
+/* =================== Filters =================== */
+function fillSel(id,arr){ const el=document.getElementById(id); el.innerHTML='<option value="">الكل</option>'+arr.map(x=>`<option>${x}</option>`).join('') }
+function buildFilters(){
+  const base=[...BRANCHES,...DEPTS].sort();
+  fillSel('f_dept',base); fillSel('f_from',base); fillSel('f_to',base);
+  fillSel('f_prio',['عادي','عاجل','عاجل جداً','محدد بوقت']); /* FIX */
+  const years=new Set();
+  allRows.forEach(r=>{ const d=dateFrom(r, KEYS.created); if(d) years.add(d.getFullYear()) }); /* FIX */
+  const ys=[...years].sort((a,b)=>b-a); fillSel('f_cy',ys); fillSel('f_my',ys);
+  const mopt=Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+  document.getElementById('f_cm').innerHTML='<option value="">الكل</option>'+mopt;
+  document.getElementById('f_mm').innerHTML='<option value="">الكل</option>'+mopt;
+}
+['f_q','f_dept','f_from','f_to','f_status','f_prio','f_track','f_cy','f_cm','f_my','f_mm'].forEach(id=>{
+  const el=document.getElementById(id); el.addEventListener(id==='f_q'?'input':'change',applyFilters);
+});
+function applyFilters(){
+  const q=(document.getElementById('f_q').value||'').toLowerCase().trim();
+  const dept=nz(document.getElementById('f_dept').value);
+  const from=nz(document.getElementById('f_from').value);
+  const to  =nz(document.getElementById('f_to').value);
+  const st  =nz(document.getElementById('f_status').value);
+  const pr  =nz(document.getElementById('f_prio').value);
+  const tr  =nz(document.getElementById('f_track').value);
+  const cy  =nz(document.getElementById('f_cy').value);
+  const cm  =nz(document.getElementById('f_cm').value);
+  const my  =nz(document.getElementById('f_my').value);
+  const mm  =nz(document.getElementById('f_mm').value);
+
+  filtered=uniqueRows.filter(r=>{
+    if(q){
+      const ref=(get(r,'رقم المعاملة')||'').toLowerCase();
+      /* ORIGINAL:
+         const sub=(get(r,'اسم المعاملة')||get(r,'الموضوع')||'').toLowerCase();
+      */
+      const sub=(subjectOf(r)||'').toLowerCase(); /* FIX */
+      if(!ref.includes(q) && !sub.includes(q)) return false;
+    }
+    if(dept){
+      const f=get(r,'محال من')||get(r,'from')||get(r,'من');
+      const t=get(r,'محال إلى')||get(r,'to')||get(r,'إلى');
+      if(f!==dept && t!==dept) return false;
+    }
+    if(from && (get(r,'محال من')||get(r,'from')||get(r,'من'))!==from) return false;
+    if(to && (get(r,'محال إلى')||get(r,'to')||get(r,'إلى'))!==to) return false;
+    if(st){
+      const S=firstVal(r, KEYS.status);                                  /* FIX */
+      if(st==='عدم الاختصاص (مغلق)'){ if(!S.includes('عدم الاختصاص')) return false; }
+      else if(S!==st) return false;
+    }
+    if(pr && priority(r)!==pr) return false;
+    if(tr){
+      const f=flags(r);
+      if(tr==='late' && !f.late) return false;
+      if(tr==='fu'){
+        const last = dateFrom(r, KEYS.lastMove) || new Date();            /* FIX */
+        const needFU = !f.isClosed && workdays(last,new Date())>=5;
+        if(!needFU) return false;
+      }
+      if(tr==='reg' && (f.late||f.isClosed)) return false;
+    }
+    if(cy){
+      const d=dateFrom(r, KEYS.created);                                  /* FIX */
+      if(!d || d.getFullYear()!=+cy) return false;
+    }
+    if(cm){
+      const d=dateFrom(r, KEYS.created);
+      if(!d || (d.getMonth()+1)!=+cm) return false;
+    }
+    if(my){
+      const d=dateFrom(r, KEYS.lastMove);
+      if(!d || d.getFullYear()!=+my) return false;
+    }
+    if(mm){
+      const d=dateFrom(r, KEYS.lastMove);
+      if(!d || (d.getMonth()+1)!=+mm) return false;
+    }
+    return true;
+  });
+  curPage=1; selected.clear();
+  updateUI();
+}
+
+/* =================== UI =================== */
+function updateUI(){
+  updateKPIs();
+  updateCharts();
+  renderTable();
+  buildGroupTables(); /* FIX */
+}
+function updateKPIs(){
+  document.getElementById('k_total').textContent=uniqueRows.length;
+  document.getElementById('k_moves').textContent=allRows.length;
+
+  let closed=0, late=0, reg=0, fu=0, fuCount=0;
+  filtered.forEach(r=>{
+    const f=flags(r);
+    if(f.isClosed) closed++;
+    if(f.late) late++;
+    if(f.followUp && !f.isClosed) fu++;
+    
+    // ORIGINAL: if(!f.isClosed && !f.late && !f.followUp) reg++;
+    /* FIX: “منتظمة” = ليست مغلقة وليست متأخرة (حتى لو تحتاج تعقيب) */
+    if(!f.isClosed && !f.late) reg++;
+    const c=parseInt(get(r,'عدد التعقيبات')||'0')||0; fuCount+=c;
+  });
+  document.getElementById('k_closed').textContent=closed;
+  document.getElementById('k_late').textContent=late;
+  document.getElementById('k_reg').textContent=reg;
+  document.getElementById('k_fu').textContent=fu;
+  document.getElementById('k_fuc').textContent=fuCount;
+}
+function updateCharts(){
+  const buckets={closed:0,late:0,regular:0};
+  filtered.forEach(r=>{
+    const f=flags(r);
+    if(f.isClosed) buckets.closed++;
+    else if(f.late) buckets.late++;
+    else buckets.regular++;
+  });
+  charts.status && charts.status.destroy();
+  charts.status=new Chart(document.getElementById('ch_status'),{
+    type:'pie',
+    data:{labels:['مغلقة','متأخرة','منتظمة'],
+      datasets:[{data:[buckets.closed,buckets.late,buckets.regular],
+        backgroundColor:['#16a34a','#dc2626','#3b82f6']}]},
+    options:{responsive:true,plugins:{legend:{position:'bottom'}}}
+  });
+
+  const prios=['عادي','عاجل','عاجل جداً','محدد بوقت'];
+  const prData=prios.map(p=> filtered.filter(r=>priority(r)===p).length);
+  charts.prio && charts.prio.destroy();
+  charts.prio=new Chart(document.getElementById('ch_prio'),{
+    type:'bar',
+    data:{labels:prios,datasets:[{label:'عدد المعاملات',data:prData,backgroundColor:'#2563eb'}]},
+    options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0,stepSize:1}}}}
+  });
+
+  const monthly={};
+  filtered.forEach(r=>{
+    const d=dateFrom(r, KEYS.created);                                     /* FIX */
+    if(!d) return; const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    monthly[k]=(monthly[k]||0)+1;
+  });
+  const labels=Object.keys(monthly).sort().slice(-12);
+  charts.month && charts.month.destroy();
+  charts.month=new Chart(document.getElementById('ch_month'),{
+    type:'line',
+    data:{labels,datasets:[{label:'المعاملات',data:labels.map(k=>monthly[k]),borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.12)',tension:.3}]},
+    options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0,stepSize:1}}}}
+  });
+}
+function renderTable(){
+  const head=document.getElementById('thead'), body=document.getElementById('tbody');
+  head.innerHTML=`
+    <tr>
+      <th><input title="تحديد الصفحة فقط" type="checkbox" onclick="togglePage(this)"></th>
+      <th>رقم المعاملة</th><th>الموضوع</th><th>مُحال من</th><th>مُحال إلى</th>
+      <th>تاريخ الإنشاء</th><th>آخر إحالة</th><th>آخر تعقيب</th>
+      <th>مستلم الإحالة</th><th>الأولوية</th><th>الحالة</th><th>التتبع الذكي</th>
+      <th>أيام منذ الإنشاء</th><th>أيام منذ آخر حركة</th><th>الزمن المتبقي</th><th>إجراءات</th>
+    </tr>`;
+  const pageSize=+document.getElementById('pageSize').value;
+  const start=(curPage-1)*pageSize, end=Math.min(start+pageSize,filtered.length);
+  const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  document.getElementById('pageInfo').innerHTML=`<i class="fas fa-file-alt"></i> ${filtered.length} معاملة | صفحة ${curPage} من ${totalPages}`;
+
+  if(!filtered.length){ body.innerHTML='<tr><td colspan="16" style="text-align:center;padding:28px;color:#64748b"><i class="fas fa-info-circle"></i> لا توجد معاملات</td></tr>'; return; }
+
+  const rows=[];
+  for(let i=start;i<end;i++){
+    const r=filtered[i];
+    const ref=get(r,'رقم المعاملة'),
+          /* ORIGINAL: const sub=get(r,'اسم المعاملة')||get(r,'الموضوع')||''; */
+          sub=subjectOf(r)||''; /* FIX */
+    const from=get(r,'محال من')||get(r,'from')||get(r,'من'), to=get(r,'محال إلى')||get(r,'to')||get(r,'إلى');
+    const dC=dateFrom(r, KEYS.created);                                     /* FIX */
+    const dM=dateFrom(r, KEYS.lastMove);                                    /* FIX */
+    const dF=dateFrom(r, KEYS.lastFollow);                                  /* FIX */
+    const created=workdays(dC,new Date()), sinceMove=workdays(dM||dC,new Date());
+    rows.push(`<tr>
+      <td><input type="checkbox" ${selected.has(i)?'checked':''} onchange="toggleRow(${i})"></td>
+      <td><a style="color:#1e40af;font-weight:900;cursor:pointer" onclick="openDetails(${i})">${ref}</a></td>
+      <td>${sub}</td><td>${from||''}</td><td>${to||''}</td>
+      <td>${fmt(dC)}</td><td>${fmt(dM)}</td><td>${fmt(dF)}</td>
+      <td>${nz(get(r,'مستلم الإحالة'))}</td>
+      <td>${priority(r)}</td><td>${firstVal(r, KEYS.status)||''}</td>
+      <td>${trackBadges(r)}</td>
+      <td>${humanDays(created)}</td><td>${sinceMove} يوم</td>
+      <td>${slaBadge(r)}</td>
+      <td class="action">
+        <button class="btn btn-primary btn-sm" title="عرض" onclick="openDetails(${i})"><i class="fas fa-eye"></i></button>
+        <button class="btn btn-warning btn-sm" title="تعديل" onclick="openEdit(${i})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm" title="حذف" onclick="deleteTx(${i})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`);
+  }
+  body.innerHTML=rows.join('');
+}
+function prevPage(){ if(curPage>1){curPage--;renderTable()} }
+function nextPage(){ const ps=+document.getElementById('pageSize').value; const tp=Math.ceil(filtered.length/ps); if(curPage<tp){curPage++;renderTable()} }
+function toggleRow(i){ selected.has(i)?selected.delete(i):selected.add(i); updateBulk() }
+
+/* ORIGINAL: select header toggles current page (kept) */
+function togglePage(cb){
+  const ps=+document.getElementById('pageSize').value, start=(curPage-1)*ps, end=Math.min(start+ps,filtered.length);
+  for(let i=start;i<end;i++){ if(cb.checked) selected.add(i); else selected.delete(i); }
+  renderTable(); updateBulk();
+}
+
+/* ===== FIX: Select ALL filtered results at once ===== */
+function selectAllFiltered(){
+  selected = new Set(filtered.map((_,i)=>i));
+  renderTable();
+  updateBulk();
+}
+/* ===== /FIX ===== */
+
+function updateBulk(){
+  const b=document.getElementById('bulk');
+  const n=selected.size;
+  if(n){
+    b.classList.add('show');
+    document.getElementById('selCount').innerHTML=`<i class="fas fa-check-square"></i> ${n} محدد`;
+  } else {
+    b.classList.remove('show');
+  }
+}
+function clearSelection(){ selected.clear(); updateBulk(); renderTable() }
+function deleteSelected(){ if(!selected.size) return; if(confirm(`حذف ${selected.size} معاملة (سيتم حذف جميع الحركات)؟`)){ const refs=new Set(Array.from(selected).map(i=>get(filtered[i],'رقم المعاملة'))); allRows=allRows.filter(r=>!refs.has(get(r,'رقم المعاملة'))); save(); clearSelection(); } }
+
+/* =================== CRUD & Modals =================== */
+function closeAllModals(){ try { document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show')); } catch(_){} } /* FIX */
+
+function openAdd(obj=null){
+  try {
+    const modal = document.getElementById('addModal');
+    if (!modal) { alert('لم يتم العثور على addModal'); return; }
+    modal.classList.add('show'); /* FIX: show first */
+    curEditObj = obj || null;
+    try {
+      buildAddForm(curEditObj);
+    } catch (err) {
+      console.error('buildAddForm error:', err);
+      const fallback = `
+        <div class="fg"><label><i class="fas fa-hashtag"></i> رقم المعاملة</label><input id="in_ref"></div>
+        <div class="fg"><label><i class="fas fa-file-lines"></i> اسم المعاملة</label><input id="in_sub"></div>
+        <div class="fg"><label><i class="fas fa-arrow-up"></i> محال من</label><input id="in_from" list="dl_branchesDepts"></div>
+        <div class="fg"><label><i class="fas fa-arrow-down"></i> محال إلى</label><input id="in_to" list="dl_branchesDepts"></div>
+        <div class="fg"><label><i class="fas fa-user"></i> مستلم الإحالة</label><input id="in_receiver"></div>
+        <div class="fg"><label><i class="fas fa-calendar"></i> تاريخ المعاملة</label><input id="in_c" type="date"></div>
+        <div class="fg"><label><i class="fas fa-clock"></i> تاريخ آخر حركة</label><input id="in_m" type="date"></div>
+        <div class="fg"><label><i class="fas fa-bell"></i> تاريخ آخر تعقيب</label><input id="in_f" type="date"></div>
+        <div class="fg"><label><i class="fas fa-info-circle"></i> حالة المعاملة</label>
+          <select id="in_status"><option></option><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>عدم الاختصاص</option></select>
+        </div>
+        <div class="fg"><label><i class="fas fa-flag"></i> الأولوية</label>
+          <select id="in_prio"><option></option><option>عادي</option><option>عاجل</option><option>عاجل جداً</option><option>محدد بوقت</option></select>
+        </div>
+        <div class="fg"><label><i class="fas fa-comment-dots"></i> عدد التعقيبات</label><input id="in_fuc" type="number" min="0" value="0"></div>
+        <div class="fg" style="grid-column:1/-1"><label><i class="fas fa-note-sticky"></i> ملاحظات</label><textarea id="in_note" rows="3"></textarea></div>
+      `;
+      const form = document.getElementById('addForm');
+      if (form) form.innerHTML = fallback;
+    }
+    document.getElementById('addTitle').innerHTML = obj
+      ? '<i class="fas fa-edit"></i> تعديل المعاملة/الحركة'
+      : '<i class="fas fa-plus-circle"></i> إضافة معاملة جديدة';
+  } catch (e) {
+    console.error('openAdd failed:', e);
+    alert('تعذر فتح نافذة الإضافة. راجع Console.');
+  }
+}
+function closeAdd(){ const m=document.getElementById('addModal'); if(m) m.classList.remove('show') }
+
+/* expose globally for inline onclick fallback */
+window.openAdd = openAdd;   /* FIX */
+window.closeAdd = closeAdd; /* FIX */
+
+/* ===== FIX: datalist المشتركة للفروع + الإدارات ===== */
+function populateBranchesDeptsDatalist(){
+  const dl = document.getElementById('dl_branchesDepts');
+  if(!dl) return;
+  const opts = [...BRANCHES, ...DEPTS]
+    .sort()
+    .map(o => `<option value="${o}"></option>`)
+    .join('');
+  dl.innerHTML = opts;
+}
+/* ===== /FIX ===== */
+
+function buildAddForm(r={}){
+  const form=document.getElementById('addForm');
+  if(!form){ console.warn('addForm not found'); return; }
+  const html=`
+  <div class="fg"><label><i class="fas fa-hashtag"></i> رقم المعاملة</label><input id="in_ref" value="${get(r,'رقم المعاملة')}"></div>
+  <!-- ORIGINAL: value="${get(r,'اسم المعاملة')||get(r,'الموضوع')}" -->
+  <div class="fg"><label><i class="fas fa-file-lines"></i> اسم المعاملة</label><input id="in_sub" value="${subjectOf(r)}"></div> <!-- FIX -->
+
+  <!-- FIX: قائمة اقتراحات -->
+  <div class="fg">
+    <label><i class="fas fa-arrow-up"></i> محال من</label>
+    <input id="in_from" list="dl_branchesDepts"
+           value="${get(r,'محال من')||get(r,'from')||get(r,'من')}"
+           placeholder="اختر… أو اكتب">
+  </div>
+  <div class="fg">
+    <label><i class="fas fa-arrow-down"></i> محال إلى</label>
+    <input id="in_to" list="dl_branchesDepts"
+           value="${get(r,'محال إلى')||get(r,'to')||get(r,'إلى')}"
+           placeholder="اختر… أو اكتب">
+  </div>
+  <!-- /FIX -->
+
+  <div class="fg"><label><i class="fas fa-user"></i> مستلم الإحالة</label><input id="in_receiver" value="${get(r,'مستلم الإحالة')||''}" placeholder="اكتب الاسم"></div>
+  <div class="fg"><label><i class="fas fa-calendar"></i> تاريخ المعاملة</label><input id="in_c" type="date"></div>
+  <div class="fg"><label><i class="fas fa-clock"></i> تاريخ آخر حركة</label><input id="in_m" type="date"></div>
+  <div class="fg"><label><i class="fas fa-bell"></i> تاريخ آخر تعقيب</label><input id="in_f" type="date"></div>
+  <div class="fg"><label><i class="fas fa-info-circle"></i> حالة المعاملة</label><select id="in_status"><option></option><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>عدم الاختصاص</option></select></div>
+
+  <div class="fg"><label><i class="fas fa-flag"></i> الأولوية</label>
+    <select id="in_prio"><option></option><option>عادي</option><option>عاجل</option><option>عاجل جداً</option><option>محدد بوقت</option></select> <!-- FIX -->
+  </div>
+
+  <div class="fg"><label><i class="fas fa-comment-dots"></i> عدد التعقيبات</label><input id="in_fuc" type="number" min="0" value="${get(r,'عدد التعقيبات')||'0'}"></div>
+  <div class="fg" style="grid-column:1/-1"><label><i class="fas fa-note-sticky"></i> ملاحظات</label><textarea id="in_note" rows="3">${get(r,'ملاحظات')||''}</textarea></div>
+  `;
+  form.innerHTML=html;
+
+  const s=(id,val)=>{ const el=document.getElementById(id); if(el) el.value=dateInputValue(val) };
+  s('in_c',firstVal(r, KEYS.created));         /* FIX */
+  s('in_m',firstVal(r, KEYS.lastMove));        /* FIX */
+  s('in_f',firstVal(r, KEYS.lastFollow));      /* FIX */
+  if(firstVal(r, KEYS.status)) { const el=document.getElementById('in_status'); if(el) el.value=firstVal(r, KEYS.status); }
+  const pr = priority(r); const prEl = document.getElementById('in_prio'); if(prEl) prEl.value=pr;
+}
+function grab(id){ const el=document.getElementById(id); if(!el) return ''; if(el.type==='date'&&el.value) return fmt(new Date(el.value+"T00:00:00")); return el.value||'' }
+function saveTx(){
+  const row={};
+  row['رقم المعاملة']=nz(grab('in_ref')); if(!row['رقم المعاملة']) return alert('يجب إدخال رقم المعاملة');
+  row['اسم المعاملة']=grab('in_sub'); row['محال من']=grab('in_from'); row['محال إلى']=grab('in_to');
+  row['مستلم الإحالة']=grab('in_receiver');
+  row['تاريخ المعاملة']=grab('in_c'); row['تاريخ اخر حركة']=grab('in_m'); row['تاريخ آخر تعقيب']=grab('in_f');
+  row['حالة المعاملة']=grab('in_status')||'مفتوح'; row['الأولوية']=grab('in_prio')||'عادي';
+  row['عدد التعقيبات']=grab('in_fuc')||'0'; row['ملاحظات']=grab('in_note');
+
+  if(curEditObj){
+    const idx=allRows.indexOf(curEditObj);
+    if(idx>=0) {
+      /* keep existing hidden ordering fields */                               /* FIX */
+      row.__ts = curEditObj.__ts;                                             /* FIX: preserve */
+      row.__seq = curEditObj.__seq;                                           /* FIX: preserve */
+      allRows[idx]={...allRows[idx],...row};
+    }
+  }else{
+    /* ===== FIX: add hidden stamps so same-day new movement is recognized as latest ===== */
+    row.__ts = Date.now();                                                    /* FIX */
+    row.__seq = nextSeq();                                                    /* FIX */
+    /* ===== /FIX ===== */
+    allRows.push(row);
+  }
+  save(); closeAdd();
+}
+
+/* open edit from table index */
+function openEdit(i){ closeAllModals(); curEditObj=filtered[i]; openAdd(curEditObj) }
+function deleteTx(i){
+  const ref=nz(get(filtered[i],'رقم المعاملة')); if(!ref) return;
+  if(confirm(`حذف المعاملة ${ref} (وجميع حركاتها)؟`)){
+    allRows=allRows.filter(r=>nz(get(r,'رقم المعاملة'))!==ref); save();
+  }
+}
+
+/* Details */
+function openDetails(i){
+  closeAllModals();
+  curViewObj=filtered[i];
+  const ref=get(curViewObj,'رقم المعاملة');
+  document.getElementById('detTitle').innerHTML=`<i class="fas fa-circle-info"></i> تفاصيل المعاملة: ${ref}`;
+  const r=curViewObj;
+  const dC=dateFrom(r, KEYS.created);
+  const dM=dateFrom(r, KEYS.lastMove);
+  const dF=dateFrom(r, KEYS.lastFollow);
+  const grid=document.getElementById('detGrid');
+  const created=workdays(dC,new Date()), sinceMove=workdays(dM||dC,new Date());
+
+  const items=[
+    ['hashtag','رقم المعاملة',get(r,'رقم المعاملة')],
+    /* ORIGINAL: ['file-lines','اسم المعاملة',get(r,'اسم المعاملة')||get(r,'الموضوع')], */
+    ['file-lines','اسم المعاملة',subjectOf(r)], /* FIX */
+    ['user','مستلم الإحالة',get(r,'مستلم الإحالة')],
+    ['flag','الأولوية',priority(r)],
+    ['info-circle','حالة المعاملة',firstVal(r, KEYS.status)],
+    ['arrow-up','مُحال من',get(r,'محال من')||get(r,'from')||get(r,'من')],
+    ['arrow-down','مُحال إلى',get(r,'محال إلى')||get(r,'to')||get(r,'إلى')],
+    ['calendar','تاريخ المعاملة',fmt(dC)],
+    ['clock','تاريخ آخر حركة',fmt(dM)],
+    ['bell','تاريخ آخر تعقيب',fmt(dF)],
+    ['comment-dots','عدد التعقيبات',get(r,'عدد التعقيبات')],
+    ['note-sticky','ملاحظات',get(r,'ملاحظات')],
+  ].filter(x=>x[2]);
+
+  grid.innerHTML=items.map(([ic,lab,val])=>`<div class="detail"><strong><i class="fas fa-${ic}"></i> ${lab}</strong><div style="margin-top:6px">${val}</div></div>`).join('')
+   + `<div class="detail"><strong><i class="fas fa-calendar-check"></i> أيام منذ الإنشاء</strong><div style="margin-top:6px">${humanDays(created)}</div></div>
+      <div class="detail"><strong><i class="fas fa-business-time"></i> أيام منذ آخر حركة</strong><div style="margin-top:6px">${sinceMove} يوم</div></div>
+      <div class="detail"><strong><i class="fas fa-robot"></i> التتبع الذكي</strong><div style="margin-top:6px">${trackBadges(r)}</div></div>`;
+
+  // history
+  const list=byRef[nz(ref)]||[];
+  if(list.length){
+    const body=list.map((h,idx)=>{
+      const from=get(h,'محال من')||get(h,'from')||get(h,'من');
+      const to=get(h,'محال إلى')||get(h,'to')||get(h,'إلى');
+      const recv=get(h,'مستلم الإحالة')||'';
+      const dm=dateFrom(h, KEYS.lastMove);
+      const df=dateFrom(h, KEYS.lastFollow);
+      return `<div class="history-item">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>${idx===0?'الحالية':'حركة سابقة'}</b>
+          <div class="action">
+            <button class="btn btn-warning btn-sm" onclick="editHistory('${ref}',${idx})"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteHistory('${ref}',${idx})"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+        من: ${from||'-'} | إلى: ${to||'-'} | مستلم الإحالة: ${recv||'-'}<br>
+        التاريخ: ${fmt(dm)} ${df?(' | آخر تعقيب: '+fmt(df)) : ''}</div>`;
+    }).join('');
+    document.getElementById('histBody').innerHTML=body;
+    document.getElementById('histWrap').style.display='block';
+  }else document.getElementById('histWrap').style.display='none';
+
+  document.getElementById('detailsModal').classList.add('show');
+}
+function closeDetails(){ document.getElementById('detailsModal').classList.remove('show') }
+function editFromDetails(){ const idx=filtered.indexOf(curViewObj); if(idx>=0){ closeDetails(); openEdit(idx) } }
+function deleteFromDetails(){ const idx=filtered.indexOf(curViewObj); if(idx>=0){ const ref=get(filtered[idx],'رقم المعاملة'); if(confirm(`حذف ${ref}؟`)){ allRows=allRows.filter(r=>get(r,'رقم المعاملة')!==ref); save(); closeDetails(); } } }
+
+/* history edit/delete by position */
+function editHistory(ref,pos){ const list=byRef[nz(ref)]||[]; if(pos<0||pos>=list.length) return; closeDetails(); curEditObj=list[pos]; openAdd(curEditObj) }
+function deleteHistory(ref,pos){
+  const list=byRef[nz(ref)]||[]; if(pos<0||pos>=list.length) return;
+  if(confirm('حذف هذه الحركة؟')){ const obj=list[pos]; const ix=allRows.indexOf(obj); if(ix>=0) allRows.splice(ix,1); save(); closeDetails(); }
+}
+
+/* history all */
+function openHistoryAll(){
+  closeAllModals();
+  const tb=document.getElementById('historyTable');
+  const rows=[...allRows].sort((a,b)=>{
+    const da=dateFrom(a, KEYS.lastMove) || dateFrom(a, KEYS.created);   /* FIX */
+    const db=dateFrom(b, KEYS.lastMove) || dateFrom(b, KEYS.created);   /* FIX */
+    if(da && db){
+      const diff=db-da;
+      if(diff!==0) return diff;
+    } else if(da || db){
+      return db?1:-1;
+    }
+    /* ===== FIX: tie-breaker for same-day movements (latest added first) ===== */
+    return _tsOf(b,0) - _tsOf(a,0);                                     /* FIX */
+  }).map(r=>{
+    const ref=get(r,'رقم المعاملة'),
+          /* ORIGINAL: const sub=get(r,'اسم المعاملة')||get(r,'الموضوع')||''; */
+          sub=subjectOf(r)||''; /* FIX */
+    const f=get(r,'محال من')||get(r,'from')||get(r,'من'), t=get(r,'محال إلى')||get(r,'to')||get(r,'إلى');
+    const recv=get(r,'مستلم الإحالة')||'';
+    const d=dateFrom(r, KEYS.lastMove) || dateFrom(r, KEYS.created);    /* FIX */
+    return `<tr><td>${ref}</td><td>${sub}</td><td>${f||''}</td><td>${t||''}</td><td>${recv||''}</td><td>${fmt(d)}</td><td>إحالة</td></tr>`;
+  }).join('');
+  tb.innerHTML=rows||'<tr><td colspan="7" style="text-align:center;color:#64748b">لا توجد بيانات</td></tr>';
+  document.getElementById('historyModal').classList.add('show');
+}
+function closeHistoryAll(){ document.getElementById('historyModal').classList.remove('show') }
+
+/* =================== Reports =================== */
+let reportMode='daily';
+function openReport(){ closeAllModals(); selReport('daily'); document.getElementById('reportModal').classList.add('show') }
+function closeReport(){ document.getElementById('reportModal').classList.remove('show') }
+window.openReport=openReport; /* FIX */
+
+function selReport(mode){
+  reportMode=mode;
+  ['tabDaily','tabWeekly','tabMonthly'].forEach(id=>document.getElementById(id).className='btn btn-gray btn-sm');
+  document.getElementById(mode==='daily'?'tabDaily':mode==='weekly'?'tabWeekly':'tabMonthly').className='btn btn-primary btn-sm';
+  const wrap=document.getElementById('reportDates'); const today=new Date().toISOString().slice(0,10);
+  if(mode==='daily') wrap.innerHTML=`<div class="fg"><label><i class="fas fa-calendar-day"></i> التاريخ</label><input id="r_day" type="date" value="${today}" onchange="buildReport()"></div>`;
+  else if(mode==='weekly') wrap.innerHTML=`<div class="form-grid" style="grid-template-columns:repeat(2,minmax(180px,1fr))"><div class="fg"><label>من</label><input id="r_from" type="date" onchange="buildReport()"></div><div class="fg"><label>إلى</label><input id="r_to" type="date" value="${today}" onchange="buildReport()"></div></div>`;
+  else wrap.innerHTML=`<div class="fg"><label><i class="fas fa-calendar-alt"></i> الشهر</label><input id="r_month" type="month" value="${today.slice(0,7)}" onchange="buildReport()"></div>`;
+  buildReport();
+}
+function buildReport(){
+  const mode=reportMode, calc=document.getElementById('calcMode').value;
+  let s=null,e=null;
+  if(mode==='daily'){ const d=document.getElementById('r_day').value; if(!d) return; s=new Date(d+'T00:00:00'); e=new Date(d+'T23:59:59'); }
+  else if(mode==='weekly'){ const f=document.getElementById('r_from').value, t=document.getElementById('r_to').value; if(!f||!t) return; s=new Date(f+'T00:00:00'); e=new Date(t+'T23:59:59'); }
+  else{ const m=document.getElementById('r_month').value; if(!m) return; const [y,mo]=m.split('-').map(Number); s=new Date(y,mo-1,1,0,0,0); e=new Date(y,mo,0,23,59,59); }
+
+  const inRange=d=>d && d>=s && d<=e;
+
+  let rows=[];
+  if(calc==='any'){
+    const seen=new Set();
+    allRows.forEach(r=>{
+      const dc=dateFrom(r, KEYS.created);
+      const dm=dateFrom(r, KEYS.lastMove);
+      if(inRange(dc)||inRange(dm)){
+        const ref=get(r,'رقم المعاملة');
+        if(!seen.has(ref)){ seen.add(ref); rows.push((byRef[ref]||[])[0]||r); }
+      }
+    });
+  }else{
+    rows=uniqueRows.filter(r=>{
+      const dc=dateFrom(r, KEYS.created);
+      const dm=dateFrom(r, KEYS.lastMove);
+      if(calc==='created') return inRange(dc);
+      if(calc==='last') return inRange(dm);
+      return inRange(dc)||inRange(dm);
+    });
+  }
+
+  let moves=0; allRows.forEach(m=>{ const d=dateFrom(m, KEYS.lastMove) || dateFrom(m, KEYS.created); if(inRange(d)) moves++; });
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('r_moves',moves); set('r_refs',rows.length);
+  let closed=0,late=0,reg=0,fu=0;
+  rows.forEach(r=>{
+    const f=flags(r);
+    if(f.isClosed) closed++;
+    else if(f.late) late++;
+    else reg++;
+    if(f.followUp && !f.isClosed) fu++;
+  });
+  set('r_closed',closed); set('r_late',late); set('r_reg',reg); set('r_fu',fu);
+
+  document.getElementById('repHead').innerHTML=`<tr><th>رقم المعاملة</th><th>الموضوع</th><th>مُحال من</th><th>مُحال إلى</th><th>تاريخ الإنشاء</th><th>آخر إحالة</th><th>الحالة</th></tr>`;
+  document.getElementById('repBody').innerHTML = rows.length? rows.map(r=>{
+    /* ORIGINAL: const sub=get(r,'اسم المعاملة')||get(r,'الموضوع')||''; */
+    const sub=subjectOf(r)||''; /* FIX */
+    const f=get(r,'محال من')||get(r,'from')||get(r,'من'), t=get(r,'محال إلى')||get(r,'to')||get(r,'إلى');
+    const dc=dateFrom(r, KEYS.created);
+    const dm=dateFrom(r, KEYS.lastMove);
+    const st=firstVal(r, KEYS.status) || '';
+    return `<tr><td>${get(r,'رقم المعاملة')}</td><td>${sub}</td><td>${f||''}</td><td>${t||''}</td><td>${fmt(dc)}</td><td>${fmt(dm)}</td><td>${st}</td></tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b">لا توجد بيانات في هذه الفترة</td></tr>';
+
+  let title='';
+  if(mode==='daily') title='تقرير يوم '+fmt(s);
+  else if(mode==='weekly'){ title=`تقرير من ${fmt(s)} إلى ${fmt(e)}`; }
+  else { const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']; title=`تقرير شهر ${months[s.getMonth()]} ${s.getFullYear()}`; }
+  document.getElementById('reportTitle').innerHTML=`<i class="fas fa-list"></i> ${title}`;
+}
+function exportReportXLSX(){ if(!document.querySelector('#repBody tr')) return alert('لا توجد بيانات'); const rows=[...document.querySelectorAll('#repBody tr')].map(tr=>[...tr.children].map(td=>td.innerText)); const heads=[...document.querySelectorAll('#repHead th')].map(th=>th.innerText); const data=rows.map(r=>Object.fromEntries(r.map((v,i)=>[heads[i],v]))); const ws=XLSX.utils.json_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'التقرير'); XLSX.writeFile(wb,'report_'+new Date().toISOString().slice(0,10)+'.xlsx'); }
+function exportReportCSV(){ if(!document.querySelector('#repBody tr')) return alert('لا توجد بيانات'); const rows=[...document.querySelectorAll('#repBody tr')].map(tr=>[...tr.children].map(td=>td.innerText)); const heads=[...document.querySelectorAll('#repHead th')].map(th=>th.innerText); const data=rows.map(r=>Object.fromEntries(r.map((v,i)=>[heads[i],v]))); const ws=XLSX.utils.json_to_sheet(data); const csv=XLSX.utils.sheet_to_csv(ws); const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='report_'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); }
+
+/* =================== Summaries (Branches/Depts) =================== */
+function summarizeGroup(listNames){
+  const acc = {};
+  listNames.forEach(n=>{ acc[n]={total:0, closed:0, late:0, fu:0, regular:0}; });
+  filtered.forEach(r=>{
+    const dest = (get(r,'محال إلى')||get(r,'to')||get(r,'إلى')) || (get(r,'محال من')||get(r,'from')||get(r,'من')) || '';
+    if(dest && acc[dest]!==undefined){
+      const f = flags(r);
+      acc[dest].total++;
+      if(f.isClosed) acc[dest].closed++;
+      else if(f.late) acc[dest].late++;
+      else acc[dest].regular++;
+      if(f.followUp && !f.isClosed) acc[dest].fu++;
+    }
+  });
+  return acc;
+}
+function renderGroupTable(acc, tbodyId){
+  const tb = document.getElementById(tbodyId);
+  if(!tb) return;
+  const names = Object.keys(acc);
+  const rows = names
+    .sort((a,b)=> acc[b].total - acc[a].total || a.localeCompare(b,'ar'))
+    .map(name=>{
+      const v = acc[name];
+      return `<tr>
+        <td style="font-weight:900">${name}</td>
+        <td>${v.total}</td>
+        <td>${v.closed}</td>
+        <td>${v.late}</td>
+        <td>${v.fu}</td>
+        <td>${v.regular}</td>
+      </tr>`;
+    }).join('');
+  tb.innerHTML = rows || `<tr><td colspan="6" style="text-align:center;color:#64748b">لا توجد بيانات</td></tr>`;
+}
+function buildGroupTables(){
+  const accBranches = summarizeGroup(BRANCHES);
+  renderGroupTable(accBranches, 'tb_branch_summary');
+
+  const accDepts = summarizeGroup(DEPTS);
+  renderGroupTable(accDepts, 'tb_dept_summary');
+}
+
+/* ===== FIX: Export of FILTERED main table (canonical headers) ===== */
+function _canonicalRowLatest(r){
+  return {
+    'رقم المعاملة'     : get(r,'رقم المعاملة'),
+    /* ORIGINAL: 'اسم المعاملة' : get(r,'اسم المعاملة') || get(r,'الموضوع') || '', */
+    'اسم المعاملة'     : subjectOf(r) || '', /* FIX */
+    'محال من'          : get(r,'محال من')||get(r,'from')||get(r,'من')||'',
+    'محال إلى'         : get(r,'محال إلى')||get(r,'to')||get(r,'إلى')||'',
+    'تاريخ المعاملة'   : fmt(dateFrom(r, KEYS.created)),
+    'تاريخ الإنشاء'    : fmt(dateFrom(r, KEYS.created)),  /* احتياطي */
+    'تاريخ اخر حركة'   : fmt(dateFrom(r, KEYS.lastMove)), /* يقابل "آخر إحالة" أيضاً */
+    'تاريخ آخر تعقيب'  : fmt(dateFrom(r, KEYS.lastFollow)),
+    'مستلم الإحالة'    : get(r,'مستلم الإحالة')||'',
+    'الأولوية'         : priority(r),
+    'حالة المعاملة'    : firstVal(r, KEYS.status)||'',
+    'عدد التعقيبات'    : get(r,'عدد التعقيبات')||'0',
+    'ملاحظات'          : get(r,'ملاحظات')||''
+  };
+}
+function _filteredToArray(){ return filtered.map(r=>_canonicalRowLatest(r)); }
+function exportFilteredXLSX(){
+  if(!filtered.length) return alert('لا توجد بيانات للتصدير');
+  const data=_filteredToArray();
+  const ws=XLSX.utils.json_to_sheet(data);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'المعاملات (مرشّحة)');
+  XLSX.writeFile(wb,'transactions_filtered_'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+function exportFilteredCSV(){
+  if(!filtered.length) return alert('لا توجد بيانات للتصدير');
+  const data=_filteredToArray();
+  const ws=XLSX.utils.json_to_sheet(data);
+  const csv=XLSX.utils.sheet_to_csv(ws);
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='transactions_filtered_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+/* ===== /FIX ===== */
+
+/* ===== FIX: NEW — Export FULL movement history with canonical headers ===== */
+function _canonicalRowMovement(r){
+  return {
+    'رقم المعاملة'     : get(r,'رقم المعاملة'),
+    /* ORIGINAL: 'اسم المعاملة' : get(r,'اسم المعاملة') || get(r,'الموضوع') || '', */
+    'اسم المعاملة'     : subjectOf(r) || '', /* FIX */
+    'محال من'          : get(r,'محال من')||get(r,'from')||get(r,'من')||'',
+    'محال إلى'         : get(r,'محال إلى')||get(r,'to')||get(r,'إلى')||'',
+    'مستلم الإحالة'    : get(r,'مستلم الإحالة')||'',
+    'تاريخ المعاملة'   : fmt(dateFrom(r, KEYS.created)),
+    'تاريخ الإنشاء'    : fmt(dateFrom(r, KEYS.created)),
+    'تاريخ اخر حركة'   : fmt(dateFrom(r, KEYS.lastMove)),
+    'تاريخ آخر تعقيب'  : fmt(dateFrom(r, KEYS.lastFollow)),
+    'حالة المعاملة'    : firstVal(r, KEYS.status)||'',
+    'الأولوية'         : priority(r),
+    'عدد التعقيبات'    : get(r,'عدد التعقيبات')||'0',
+    'ملاحظات'          : get(r,'ملاحظات')||''
+  };
+}
+function exportHistoryXLSX(){
+  if(!allRows.length) return alert('لا توجد بيانات للتصدير');
+  const data=allRows.map(r=>_canonicalRowMovement(r));
+  const ws=XLSX.utils.json_to_sheet(data);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'سجل الحركات');
+  XLSX.writeFile(wb,'transactions_history_'+new Date().toISOString().slice(0,10)+'.xlsx');
+}
+function exportHistoryCSV(){
+  if(!allRows.length) return alert('لا توجد بيانات للتصدير');
+  const data=allRows.map(r=>_canonicalRowMovement(r));
+  const ws=XLSX.utils.json_to_sheet(data);
+  const csv=XLSX.utils.sheet_to_csv(ws);
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='transactions_history_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+/* ===== /FIX ===== */
+
+/* utilities */
+function resetFilters(){ ['f_q','f_dept','f_from','f_to','f_status','f_prio','f_track','f_cy','f_cm','f_my','f_mm'].forEach(id=>{const el=document.getElementById(id); if(el.tagName==='SELECT') el.selectedIndex=0; else el.value='';}); applyFilters(); }
+
+/* =================== INIT (robust) =================== */
+function safeBind(){
+  const btnAdd = document.getElementById('btnAdd');
+  const btnReport = document.getElementById('btnReport');
+  if(btnAdd && !btnAdd._bound){ btnAdd.addEventListener('click',()=>openAdd()); btnAdd._bound=true; }
+  if(btnReport && !btnReport._bound){ btnReport.addEventListener('click',()=>openReport()); btnReport._bound=true; }
+}
+window.addEventListener('DOMContentLoaded', ()=>{
+  safeBind();
+  populateBranchesDeptsDatalist(); /* FIX */
+  load();
+  const sLogo=localStorage.getItem('logo'); if(sLogo) document.getElementById('logoImg').src=sLogo;
+});
+document.addEventListener('click', (e)=>{
+  const t = e.target.closest?.('#btnAdd,#btnReport');
+  if(!t) return;
+  if(t.id==='btnAdd'){ try{ openAdd(); }catch(err){ console.error(err); } }
+  if(t.id==='btnReport'){ try{ openReport(); }catch(err){ console.error(err); } }
+});
+window.addEventListener('beforeunload',e=>{ if(selected.size){ e.preventDefault(); e.returnValue='لديك معاملات محددة. هل تريد المغادرة؟'; }});
+</script>
+</body>
+</html>
