@@ -316,15 +316,7 @@
       <button class="btn btn-danger" onclick="resetFilters()"><i class="fas fa-sync-alt"></i> إعادة تعيين</button>
     </div>
 
-    <!-- Bulk -->
-    <!-- MOVED (FIX): -->
-    <!--
-    <div id="bulk" class="bulk">
-      <span id="selCount" style="font-weight:900;color:var(--tx)"><i class="fas fa-check-square"></i> 0 محدد</span>
-      <button class="btn btn-danger btn-sm" onclick="deleteSelected()"><i class="fas fa-trash"></i> حذف المحدد</button>
-      <button class="btn btn-gray btn-sm" onclick="clearSelection()"><i class="fas fa-times"></i> إلغاء</button>
-    </div>
-    -->
+    <!-- Bulk (moved into pagination strip) -->
 
     <!-- KPIs -->
     <div class="kpis">
@@ -582,6 +574,12 @@ const DEPTS = [
 /* ORIGINAL: const PRIORITY_DAYS={'عادي':15,'عاجل':10,'عاجل جداً':5,'ديوان ملكي':2}; */
 const PRIORITY_DAYS={'عادي':15,'عاجل':10,'عاجل جداً':5,'محدد بوقت':2}; /* FIX: تغيير التسمية */
 
+/* ===== NEW: follow-up window by priority (independent from SLA) ===== */
+const FOLLOWUP_DAYS = {                                          /* NEW */
+  'محدد بوقت': 1,     // 24 hours
+  'ديوان ملكي': 1     // احتياطي إن ظهر هذا التصنيف في الملفات
+};                                                             /* /NEW */
+
 let allRows=[];            // every movement
 let byRef={};             // ref -> movements (sorted newest→oldest)
 let uniqueRows=[];        // latest movement per ref
@@ -671,21 +669,31 @@ function humanDays(n){ return n<30?`${n} يوم`:`${Math.floor(n/30)} شهر${(n
 function priority(r){ const p=get(r,'الأولوية')||get(r,'نوع المعاملة'); return PRIORITY_DAYS[p]!==undefined?p:'عادي'; }
 
 /* Smart flags */
+/* ===== FIX: follow-up depends on latest of (move/follow-up/create) + 5/1 day rule ===== */
 function flags(r){
   const status=nz(firstVal(r,KEYS.status));
   const isClosed = status.includes('مغلق') || status.includes('عدم الاختصاص') || status.includes('مكتمل');
 
   const dCreate = dateFrom(r, KEYS.created);
   const dMove   = dateFrom(r, KEYS.lastMove);        /* FIX: يلتقط "آخر إحالة" */
-  const lim=PRIORITY_DAYS[priority(r)]??15;
+  const dFollow = dateFrom(r, KEYS.lastFollow);      /* NEW: يلتقط "آخر تعقيب" */
 
+  // SLA/late tied to last move (or creation if missing)
+  const lim=PRIORITY_DAYS[priority(r)]??15;
   const wdSinceMove=workdays(dMove||dCreate,new Date());
   const late=!isClosed && wdSinceMove>lim;
 
-  const followUp = !isClosed && workdays(dMove||dCreate,new Date())>=5;
+  // base activity for follow-up: latest of (move, follow-up, create)
+  const baseActivity = (dMove && dFollow)
+    ? (dMove > dFollow ? dMove : dFollow)
+    : (dMove || dFollow || dCreate);
+
+  const fDays = FOLLOWUP_DAYS[priority(r)] ?? 5;
+  const followUp = !isClosed && workdays(baseActivity, new Date()) >= fDays;
 
   return {isClosed, late, followUp};
 }
+/* ===== /FIX ===== */
 
 const badge=(t,c,ic)=>`<span class="badge ${c}"><i class="fas fa-${ic}"></i> ${t}</span>`;
 function trackBadges(r){
@@ -794,8 +802,17 @@ function readExcel(file){
 /* =================== Filters =================== */
 function fillSel(id,arr){ const el=document.getElementById(id); el.innerHTML='<option value="">الكل</option>'+arr.map(x=>`<option>${x}</option>`).join('') }
 function buildFilters(){
-  const base=[...BRANCHES,...DEPTS].sort();
+  /* ===== FIX: دمج الأسماء الديناميكية في القوائم المنسدلة فقط ===== */
+  const dynSet = new Set();
+  allRows.forEach(r=>{
+    [ get(r,'محال من'), get(r,'from'), get(r,'من'),
+      get(r,'محال إلى'), get(r,'to'),   get(r,'إلى')
+    ].forEach(v => { if(nz(v)) dynSet.add(nz(v)); });
+  });
+  const base = [...new Set([...BRANCHES, ...DEPTS, ...dynSet])].sort((a,b)=>a.localeCompare(b,'ar'));
   fillSel('f_dept',base); fillSel('f_from',base); fillSel('f_to',base);
+  /* ===== /FIX ===== */
+
   fillSel('f_prio',['عادي','عاجل','عاجل جداً','محدد بوقت']); /* FIX */
   const years=new Set();
   allRows.forEach(r=>{ const d=dateFrom(r, KEYS.created); if(d) years.add(d.getFullYear()) }); /* FIX */
@@ -845,11 +862,7 @@ function applyFilters(){
     if(tr){
       const f=flags(r);
       if(tr==='late' && !f.late) return false;
-      if(tr==='fu'){
-        const last = dateFrom(r, KEYS.lastMove) || new Date();            /* FIX */
-        const needFU = !f.isClosed && workdays(last,new Date())>=5;
-        if(!needFU) return false;
-      }
+      if(tr==='fu' && !f.followUp) return false;   /* FIX: اعتمد على القاعدة الجديدة */
       if(tr==='reg' && (f.late||f.isClosed)) return false;
     }
     if(cy){
